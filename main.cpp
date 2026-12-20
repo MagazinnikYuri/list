@@ -3,7 +3,6 @@
 
 int main() {
     List<int> list;
-
     int n, x, k;
 
     std::cout << "Enter list size: ";
@@ -18,13 +17,30 @@ int main() {
     std::cout << "Enter k: ";
     std::cin >> k;
 
-    try {
-        int result = list.find_from_end(k);
-        std::cout << "Result: " << result << std::endl;
+    if (k <= 0) {
+        std::cout << "Invalid index" << std::endl;
+        return 0;
     }
-    catch (const std::out_of_range& e) {
-        std::cout << e.what() << std::endl;
+
+    auto first = list.get_head();
+    auto second = list.get_head();
+
+    int i = 0;
+
+    while (first != nullptr) {
+        if (i >= k)
+            second = second->next;
+
+        first = first->next;
+        i++;
     }
+
+    if (i < k) {
+        std::cout << "Invalid index" << std::endl;
+        return 0;
+    }
+
+    std::cout << "Result: " << second->data << std::endl;
 
     return 0;
 }

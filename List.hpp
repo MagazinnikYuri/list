@@ -234,26 +234,7 @@ public:
 		return node->data;
 	}
 	
-	T& find_from_end(int k) {
-		if (k <= 0)
-			throw std::out_of_range("Invalid index");
-
-		Node* first = head;
-		Node* second = head;
-
-		int i = 0;
-
-		while (first != nullptr) {
-			if (i >= k)
-				second = second->next;
-
-			first = first->next;
-			i++;
-		}
-
-		if (i < k)
-			throw std::out_of_range("Invalid index");
-
-		return second->data;
+	const Node* get_head() const {
+		return head;
 	}
 };
