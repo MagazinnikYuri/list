@@ -14,6 +14,12 @@ int main() {
         list.push_back(x);
     }
 
+    std::cout << "List elements: ";
+    for (int x : list) {
+        std::cout << x << " ";
+    }
+    std::cout << std::endl;
+
     std::cout << "Enter k: ";
     std::cin >> k;
 
@@ -28,8 +34,9 @@ int main() {
     int i = 0;
 
     while (first != nullptr) {
-        if (i >= k)
+        if (i >= k) {
             second = second->next;
+        }
 
         first = first->next;
         i++;

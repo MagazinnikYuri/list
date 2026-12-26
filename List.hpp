@@ -33,6 +33,13 @@ public:
 		}
 	}
 
+	List(List&& other) noexcept
+		: head(other.head), tail(other.tail), size(other.size) {
+		other.head = nullptr;
+		other.tail = nullptr;
+		other.size = 0;
+	}
+
 	List& operator=(const List& other) {
 		if (this == &other) return *this;
 
@@ -44,6 +51,23 @@ public:
 			push_back(node->data);
 			node = node->next;
 		}
+
+		return *this;
+	}
+
+	List& operator=(List&& other) noexcept {
+		if (this == &other)
+			return *this;
+
+		clear();
+
+		head = other.head;
+		tail = other.tail;
+		size = other.size;
+
+		other.head = nullptr;
+		other.tail = nullptr;
+		other.size = 0;
 
 		return *this;
 	}
@@ -236,5 +260,34 @@ public:
 	
 	const Node* get_head() const {
 		return head;
+	}
+
+
+	class Iterator {
+		Node* current;
+
+	public:
+		Iterator(Node* node) : current(node) {}
+
+		T& operator*() {
+			return current->data;
+		}
+
+		Iterator& operator++() {
+			current = current->next;
+			return *this;
+		}
+
+		bool operator!=(const Iterator& other) {
+			return current != other.current;
+		}
+	};
+
+	Iterator begin() {
+		return Iterator(head);
+	}
+
+	Iterator end() {
+		return Iterator(nullptr);
 	}
 };
