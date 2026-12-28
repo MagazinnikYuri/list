@@ -1,5 +1,7 @@
 #include <iostream>
+#include <stdexcept>
 #include "List.hpp"
+#include "Task3.hpp"
 
 int main() {
     List<int> list;
@@ -23,31 +25,12 @@ int main() {
     std::cout << "Enter k: ";
     std::cin >> k;
 
-    if (k <= 0) {
+    try {
+        std::cout << "Result: " << find_from_end(list, k) << std::endl;
+    }
+    catch (const std::out_of_range&) {
         std::cout << "Invalid index" << std::endl;
-        return 0;
     }
-
-    auto first = list.get_head();
-    auto second = list.get_head();
-
-    int i = 0;
-
-    while (first != nullptr) {
-        if (i >= k) {
-            second = second->next;
-        }
-
-        first = first->next;
-        i++;
-    }
-
-    if (i < k) {
-        std::cout << "Invalid index" << std::endl;
-        return 0;
-    }
-
-    std::cout << "Result: " << second->data << std::endl;
 
     return 0;
 }
